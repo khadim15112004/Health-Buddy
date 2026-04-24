@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBuddy – Your Trusted Partner in Everyday Health</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065F46',
+                            900: '#064E3B',
+                        },
+                        sky: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .opacity-0-init {
+            opacity: 0;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 40%, #F0F9FF 70%, #D1FAE5 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.15);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10B981, #059669);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 2px solid #10B981;
+            color: #059669;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #10B981;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .section-visible .animate-on-scroll {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, #ECFDF5, #E0F2FE, #F0F9FF);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 300px;
+            padding-top: 12px;
+            padding-bottom: 4px;
+        }
+
+        .toast {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        .cart-badge {
+            animation: countUp 0.3s ease-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #a7f3d0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6ee7b7;
+        }
+
+        .prescription-modal {
+            transition: opacity 0.3s ease;
+        }
+
+        .wave-divider {
+            position: relative;
+        }
+
+        .wave-divider::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23ffffff' d='M0,30 C360,60 720,0 1080,30 C1260,45 1380,40 1440,35 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat center;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[100] flex flex-col gap-3"></div>
+
+    <!-- Prescription Modal -->
+    <div id="prescription-modal" class="fixed inset-0 z-[90] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closePrescriptionModal()"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl prescription-modal">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-900">Upload Prescription</h3>
+                <button onclick="closePrescriptionModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="upload-zone"
+                class="border-2 border-dashed border-brand-300 rounded-xl p-8 text-center hover:border-brand-500 hover:bg-brand-50 transition-all cursor-pointer"
+                onclick="document.getElementById('file-input').click()">
+                <div class="animate-float">
+                    <i data-lucide="upload-cloud" class="w-12 h-12 text-brand-400 mx-auto mb-4"></i>
+                </div>
+                <p class="text-gray-600 font-medium">Drag & drop your prescription here</p>
+                <p class="text-gray-400 text-sm mt-1">or click to browse files</p>
+                <p class="text-gray-300 text-xs mt-3">Supports JPG, PNG, PDF (Max 5MB)</p>
+                <input type="file" id="file-input" class="hidden" accept=".jpg,.jpeg,.png,.pdf"
+                    onchange="handleFileUpload(this)">
+            </div>
+            <div id="file-preview" class="hidden mt-4 p-3 bg-brand-50 rounded-lg flex items-center gap-3">
+                <i data-lucide="file-check" class="w-5 h-5 text-brand-600"></i>
+                <span id="file-name" class="text-sm text-gray-700 flex-1"></span>
+                <button onclick="removeFile()" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2"
+                        class="w-4 h-4"></i></button>
+            </div>
+            <div class="mt-6 space-y-3">
+                <input type="text" placeholder="Your Name"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+                <input type="tel" placeholder="WhatsApp Number (e.g., +92-300-1234567)"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+                <textarea placeholder="Additional Notes (optional)" rows="2"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm resize-none"></textarea>
+            </div>
+            <button onclick="submitPrescription()"
+                class="btn-primary w-full mt-6 text-white font-semibold py-3 rounded-xl text-sm">Submit
+                Prescription</button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[80] hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+        <div
+            class="absolute top-0 right-0 w-80 h-full bg-white shadow-2xl p-6 transform transition-transform duration-300">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-lg font-bold text-brand-700">HealthBuddy</span>
+                <button onclick="closeMobileMenu()" class="p-2 hover:bg-gray-100 rounded-full"><i data-lucide="x"
+                        class="w-5 h-5"></i></button>
+            </div>
+            <nav class="space-y-1">
+                <a href="#home" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="home" class="w-4 h-4"></i> Home</a>
+                <a href="#about" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="info" class="w-4 h-4"></i> About Us</a>
+                <a href="#products" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="shopping-bag" class="w-4 h-4"></i> Products</a>
+                <a href="#featured" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="star" class="w-4 h-4"></i> Featured</a>
+                <a href="#delivery" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="truck" class="w-4 h-4"></i> Delivery</a>
+                <a href="#faq" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="help-circle" class="w-4 h-4"></i> FAQs</a>
+                <a href="#contact" onclick="closeMobileMenu()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 text-gray-700 hover:text-brand-700 transition-colors"><i
+                        data-lucide="phone" class="w-4 h-4"></i> Contact</a>
+            </nav>
+            <div class="mt-8 space-y-3">
+                <button onclick="openPrescriptionModal(); closeMobileMenu();"
+                    class="btn-secondary w-full py-3 rounded-xl font-semibold text-sm">Upload Prescription</button>
+                <button
+                    onclick="closeMobileMenu(); document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                    class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-sm">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 nav-blur bg-white/80 border-b border-gray-100/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-18">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="h-12 w-auto overflow-hidden rounded-lg">
+                        <img src="https://z-cdn-media.chatglm.cn/files/e0591ab5-8b98-4797-904f-83834bd229f3.png?auth_key=1877021037-84bc4a39840e48b28d746c5a4f6ebac3-0-1cdd26312040c3147298d7489eadee07"
+                            alt="HealthBuddy"
+                            class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#home"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">Home</a>
+                    <a href="#about"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">About</a>
+                    <a href="#featured"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">Featured</a>
+                    <a href="#products"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">Products</a>
+                    <a href="#delivery"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">Delivery</a>
+                    <a href="#faq"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">FAQs</a>
+                    <a href="#contact"
+                        class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-all">Contact</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openPrescriptionModal()"
+                        class="hidden sm:flex btn-secondary px-4 py-2 rounded-xl text-xs font-semibold items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Prescription
+                    </button>
+                    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                        class="hidden sm:flex btn-primary px-4 py-2 rounded-xl text-xs font-semibold text-white items-center gap-1.5">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Order Now
+                    </button>
+                    <!-- Cart -->
+                    <button onclick="toggleCart()"
+                        class="relative p-2.5 hover:bg-brand-50 rounded-xl transition-colors">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-gray-600"></i>
+                        <span id="cart-count"
+                            class="hidden absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center cart-badge">0</span>
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="openMobileMenu()"
+                        class="lg:hidden p-2.5 hover:bg-brand-50 rounded-xl transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5 text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mini Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-[85] hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute top-0 right-0 w-full max-w-sm h-full bg-white shadow-2xl flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-600"></i> Your Cart
+                </h3>
+                <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full"><i data-lucide="x"
+                        class="w-5 h-5"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+                <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center">
+                    <div class="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="shopping-bag" class="w-8 h-8 text-brand-300"></i>
+                    </div>
+                    <p class="text-gray-500 font-medium">Your cart is empty</p>
+                    <p class="text-gray-400 text-sm mt-1">Browse products and add items</p>
+                    <button
+                        onclick="toggleCart(); document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                        class="btn-primary text-white text-sm font-semibold px-6 py-2.5 rounded-xl mt-4">Shop
+                        Now</button>
+                </div>
+                <div id="cart-list" class="hidden space-y-4"></div>
+            </div>
+            <div id="cart-footer" class="hidden border-t border-gray-100 p-6 space-y-4">
+                <div class="flex justify-between text-gray-600"><span>Subtotal</span><span id="cart-subtotal"
+                        class="font-semibold text-gray-900">Rs. 0</span></div>
+                <div class="flex justify-between text-gray-600"><span>Delivery</span><span
+                        class="text-brand-600 font-medium">Free</span></div>
+                <div class="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-100">
+                    <span>Total</span><span id="cart-total">Rs. 0</span></div>
+                <button onclick="showToast('Order placed successfully! 🎉','success'); clearCart();"
+                    class="btn-primary w-full text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-gradient wave-divider relative overflow-hidden pt-28 pb-32 lg:pt-36 lg:pb-40">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-sky-200/30 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="animate-fade-in-up opacity-0-init">
+                        <div
+                            class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-brand-200 rounded-full px-4 py-2 shadow-sm">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+                            </span>
+                            <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">Pakistan's
+                                Trusted Online Pharmacy</span>
+                        </div>
+                    </div>
+
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.08] tracking-tight animate-fade-in-up opacity-0-init delay-100">
+                        Your Trusted Partner in
+                        <span class="relative inline-block">
+                            <span
+                                class="bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 bg-clip-text text-transparent">Everyday
+                                Health</span>
+                            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 8" fill="none">
+                                <path d="M2 6C50 2 150 2 198 6" stroke="#10B981" stroke-width="3" stroke-linecap="round"
+                                    opacity="0.4" />
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p
+                        class="text-lg text-gray-600 leading-relaxed max-w-xl animate-fade-in-up opacity-0-init delay-200">
+                        Fast, reliable, and convenient home delivery of medicines. Whether it's daily essentials or
+                        urgent prescriptions — we bring healthcare to your doorstep, safely and quickly.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 animate-fade-in-up opacity-0-init delay-400">
+                        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                            class="btn-primary text-white font-bold px-8 py-4 rounded-2xl text-sm flex items-center gap-2 shadow-lg shadow-brand-200">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Order Now
+                        </button>
+                        <button onclick="openPrescriptionModal()"
+                            class="btn-secondary font-bold px-8 py-4 rounded-2xl text-sm flex items-center gap-2">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Upload Prescription
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative animate-fade-in opacity-0-init delay-300 hidden lg:block">
+                    <div class="relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-brand-200/30">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Rohri.jpg" alt="Healthcare"
+                                class="w-full h-[520px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/20 to-transparent"></div>
+                        </div>
+                        <div class="absolute -left-12 top-16 bg-white rounded-2xl p-4 shadow-xl shadow-gray-200/50 animate-float"
+                            style="animation-delay: 0s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center">
+                                    <i data-lucide="truck" class="w-6 h-6 text-brand-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-medium">Delivery Status</p>
+                                    <p class="text-sm font-bold text-gray-900">On the Way!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -right-8 bottom-32 bg-white rounded-2xl p-4 shadow-xl shadow-gray-200/50 animate-float"
+                            style="animation-delay: 1.5s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-medium">Verified</p>
+                                    <p class="text-sm font-bold text-gray-900">100% Authentic</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST BAR ==================== -->
+    <section class="py-8 bg-white border-b border-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="award" class="w-5 h-5"></i><span class="text-sm font-semibold">Licensed
+                        Pharmacy</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="lock" class="w-5 h-5"></i><span class="text-sm font-semibold">Secure Payments</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="package-check" class="w-5 h-5"></i><span class="text-sm font-semibold">Quality
+                        Guaranteed</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="clock" class="w-5 h-5"></i><span class="text-sm font-semibold">24/7 Available</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i><span class="text-sm font-semibold">All Pakistan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative animate-on-scroll opacity-0-init">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://scontent.fskz1-1.fna.fbcdn.net/v/t39.30808-6/678794961_122107606496774835_4364530532546177569_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGnfzc3-_t3Rw7AcZqMCkx61aZg2nlUXorVpmDaeVReitpMfMYjCo8er4Xeg4HoUBqHw_eBYOn_CmqA96fO__vJ&_nc_ohc=NKKK-ySlCmgQ7kNvwFqMIHf&_nc_oc=AdpMFtdxs_S2YMgnjQXDpvTQFDe-F7Qx5WpHu0ySoht5O7GXviH2lAJEwy-tqQeUMjo&_nc_zt=23&_nc_ht=scontent.fskz1-1.fna&_nc_gid=uKMXkYwMsinAijR9-E4TBw&oh=00_Af2CBj0cFoO61ZQKam5n_91iI2UW9UKPmwAL7ys7qkeO_Q&oe=69F196C2" alt="Pharmacy"
+                                class="rounded-2xl w-full h-64 object-cover shadow-lg">
+                            <div class="bg-brand-600 rounded-2xl p-6 text-white">
+                                <p class="text-3xl font-extrabold">10K+</p>
+                                <p class="text-brand-100 text-sm mt-1">Families Trust Us</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="bg-sky-50 rounded-2xl p-6 border border-sky-100">
+                                <p class="text-3xl font-extrabold text-sky-600">24/7</p>
+                                <p class="text-sky-500 text-sm mt-1">Customer Support</p>
+                            </div>
+                            <img src="https://scontent.fskz1-1.fna.fbcdn.net/v/t39.30808-6/677652749_122107606490774835_608251801127486516_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGpawD6UFo0PQXoJwq33F1JsPJ5oj0CYwqw8nmiPQJjChrteZg6DycUZ8sdw2LJGFE-61KYkzKyfpxFp_Fe6x9b&_nc_ohc=Gjs27y6KtlwQ7kNvwEs-aLH&_nc_oc=AdqZUY13swGRO8Hsmvm5WfZvSrG4Dt5delFU-V4XT9jkDxWooxW8BfTi1sArKVsN6zY&_nc_zt=23&_nc_ht=scontent.fskz1-1.fna&_nc_gid=2cOzguwIiOS_NC-vMegnyA&oh=00_Af0hu6AFVdigx1AbzfyoEpQPiG0E-oQ0Wp-MgH9bOgP16A&oe=69F19739" alt="Healthcare"
+                                class="rounded-2xl w-full h-64 object-cover shadow-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 animate-on-scroll opacity-0-init" style="animation-delay: 0.2s;">
+                    <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-600"></i>
+                        <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">About Us</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                        Making Healthcare <span class="text-brand-600">Accessible</span> for Every Pakistani
+                    </h2>
+
+                    <p class="text-gray-600 leading-relaxed">
+                        HealthBuddy is built with a simple mission: to make healthcare accessible, reliable, and
+                        stress-free for everyone in Pakistan. We understand how difficult it can be to visit pharmacies,
+                        especially during emergencies or for elderly family members.
+                    </p>
+
+                    <div class="flex items-center gap-4 pt-2">
+                        <div class="flex -space-x-3">
+                            <img src="https://picsum.photos/seed/cust1/48/48.jpg"
+                                class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://picsum.photos/seed/cust2/48/48.jpg"
+                                class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://picsum.photos/seed/cust3/48/48.jpg"
+                                class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://picsum.photos/seed/cust4/48/48.jpg"
+                                class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                        </div>
+                        <div>
+                            <div class="flex gap-0.5">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-0.5">Trusted by thousands across Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PRODUCT ==================== -->
+    <section id="featured" class="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-amber-50 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="star" class="w-4 h-4 text-amber-600"></i>
+                    <span class="text-xs font-semibold text-amber-700 tracking-wide uppercase">Featured Product</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Smart Pill Box</h2>
+                <p class="text-gray-500 mt-3 max-w-lg mx-auto">Designed for daily use in Pakistani households — perfect
+                    medicine companion for your family.</p>
+            </div>
+
+            <div class="featured-card rounded-3xl overflow-hidden max-w-5xl mx-auto animate-on-scroll opacity-0-init"
+                style="animation-delay: 0.2s;">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div
+                        class="relative bg-gradient-to-br from-brand-50 to-sky-50 p-8 md:p-12 flex items-center justify-center">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-brand-200/30 rounded-full blur-2xl"></div>
+                            <!-- CHANGE THIS URL -->
+                            <img src="https://www.hoholife.com/cdn/shop/products/rainbow_7_04_2048x.jpg?v=1570472456"
+                                onerror="this.src='https://picsum.photos/seed/pillbox-featured/500/500.jpg'"
+                                alt="Smart Pill Box"
+                                class="relative rounded-2xl shadow-xl w-72 h-72 md:w-80 md:h-80 object-cover">
+                        </div>
+                        <div
+                            class="absolute top-6 left-6 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                            BESTSELLER</div>
+                    </div>
+
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex gap-0.5">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                            </div>
+                            <span class="text-xs text-gray-400">(128 reviews)</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Smart Pill Box Organizer</h3>
+                        <p class="text-3xl font-extrabold text-brand-600 mb-4">Rs. 899 <span
+                                class="text-base font-normal text-gray-400 line-through">Rs. 1,299</span></p>
+
+                        <div class="space-y-2.5 mb-6">
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span
+                                    class="text-sm text-gray-600">7 compartments (Monday–Sunday)</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span
+                                    class="text-sm text-gray-600">Labels in English & Urdu</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span
+                                    class="text-sm text-gray-600">Durable matte plastic body</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span
+                                    class="text-sm text-gray-600">Compact & travel-friendly</span></div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <!-- CHANGE THIS URL TOO -->
+                            <button
+                                onclick="addToCart('Smart Pill Box', 899, 'https://www.your-website.com/pillbox.jpg')"
+                                class="btn-primary flex-1 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i> Add to Cart
+                            </button>
+                            <button
+                                class="p-3.5 border-2 border-gray-200 rounded-xl hover:border-red-300 hover:bg-red-50 transition-all group">
+                                <i data-lucide="heart"
+                                    class="w-5 h-5 text-gray-400 group-hover:text-red-500 transition-colors"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS (UPDATED URLS) ==================== -->
+    <section id="products" class="py-20 lg:py-28 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-600"></i>
+                    <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">Our Products</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Shop Medicines & Essentials</h2>
+                <p class="text-gray-500 mt-3 max-w-lg mx-auto">Quality healthcare products delivered to your doorstep
+                    across Pakistan.</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10 animate-on-scroll opacity-0-init overflow-x-auto pb-4 scrollbar-hide"
+                style="animation-delay: 0.1s;" id="category-tabs">
+                <button onclick="filterProducts('all')"
+                    class="category-tab active px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap">All
+                    Products</button>
+                <button onclick="filterProducts('general')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">General
+                    Medicines</button>
+                <button onclick="filterProducts('digestive')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Digestive
+                    Care</button>
+                <button onclick="filterProducts('vitamins')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Vitamins</button>
+                <button onclick="filterProducts('children')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Children</button>
+                <button onclick="filterProducts('chronic')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Chronic
+                    Care</button>
+                <button onclick="filterProducts('kidney')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Kidney</button>
+                <button onclick="filterProducts('liver')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Liver</button>
+                <button onclick="filterProducts('dialysis')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Dialysis</button>
+                <button onclick="filterProducts('heart')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Heart
+                    Care</button>
+                <button onclick="filterProducts('allergy')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Allergy/Skin</button>
+                <button onclick="filterProducts('infection')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Infection</button>
+                <button onclick="filterProducts('eye')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Eye/ENT</button>
+                <button onclick="filterProducts('surgery')"
+                    class="category-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap">Post-Surgery</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid"
+                class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+                <!-- Products will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="list-ordered" class="w-4 h-4 text-brand-600"></i>
+                    <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">How It Works</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Order in 3 Simple Steps</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="text-center animate-on-scroll opacity-0-init" style="animation-delay: 0.1s;">
+                    <div class="relative w-20 h-20 mx-auto mb-6">
+                        <div class="w-20 h-20 rounded-2xl bg-brand-100 flex items-center justify-center">
+                            <i data-lucide="search" class="w-8 h-8 text-brand-600"></i>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-brand-600 text-white rounded-lg flex items-center justify-center text-sm font-bold shadow-lg">
+                            1</div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Browse & Select</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Search medicines or upload your prescription to get
+                        started.</p>
+                </div>
+                <div class="text-center animate-on-scroll opacity-0-init" style="animation-delay: 0.3s;">
+                    <div class="relative w-20 h-20 mx-auto mb-6">
+                        <div class="w-20 h-20 rounded-2xl bg-sky-100 flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-8 h-8 text-sky-600"></i>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-sky-600 text-white rounded-lg flex items-center justify-center text-sm font-bold shadow-lg">
+                            2</div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Place Order</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Add to cart, choose payment method, and confirm
+                        your order.</p>
+                </div>
+                <div class="text-center animate-on-scroll opacity-0-init" style="animation-delay: 0.5s;">
+                    <div class="relative w-20 h-20 mx-auto mb-6">
+                        <div class="w-20 h-20 rounded-2xl bg-amber-100 flex items-center justify-center">
+                            <i data-lucide="package-check" class="w-8 h-8 text-amber-600"></i>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-amber-500 text-white rounded-lg flex items-center justify-center text-sm font-bold shadow-lg">
+                            3</div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Get Delivered</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Receive your medicines at your doorstep — safe and
+                        fast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DELIVERY INFORMATION ==================== -->
+    <section id="delivery" class="py-20 lg:py-28 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-6 animate-on-scroll opacity-0-init">
+                    <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2">
+                        <i data-lucide="truck" class="w-4 h-4 text-brand-600"></i>
+                        <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">Delivery Info</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Fast & Safe <span
+                            class="text-brand-600">Delivery</span> Across Pakistan</h2>
+                    <p class="text-gray-600 leading-relaxed">We ensure your medicines reach you safely and on time, no
+                        matter where you are in Pakistan.</p>
+
+                    <div class="space-y-4 pt-2">
+                        <div
+                            class="flex items-start gap-4 p-5 bg-gradient-to-r from-brand-50 to-transparent rounded-2xl border border-brand-100">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-brand-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-200">
+                                <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Same-Day Delivery</h4>
+                                <p class="text-sm text-gray-500 mt-1">Available in selected areas across major cities
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-5 bg-gradient-to-r from-red-50 to-transparent rounded-2xl border border-red-100">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-red-500 flex items-center justify-center flex-shrink-0 shadow-md shadow-red-200">
+                                <i data-lucide="siren" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Emergency Delivery</h4>
+                                <p class="text-sm text-gray-500 mt-1">Within hours for urgent medical needs</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-5 bg-gradient-to-r from-sky-50 to-transparent rounded-2xl border border-sky-100">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-sky-500 flex items-center justify-center flex-shrink-0 shadow-md shadow-sky-200">
+                                <i data-lucide="map" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Nationwide Coverage</h4>
+                                <p class="text-sm text-gray-500 mt-1">Delivery available across all major cities in
+                                    Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative animate-on-scroll opacity-0-init" style="animation-delay: 0.2s;">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://scontent.fskz1-1.fna.fbcdn.net/v/t39.30808-6/679982969_122107599566774835_8213655013061669585_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFz0odWcIKpWei_0jjM2jU64oihH-joGTbiiKEf6OgZNjdf1pecjkaLKa6H9GEqCgMd1MQIqUavELotCpL48eIV&_nc_ohc=MIzjuKfQ3o4Q7kNvwHy74dH&_nc_oc=AdraaLp-UquIXyPl_sL6mx3g8w45H08u1mk42F1YxvOlAOmJKDZPXppPbc2Mj1xJIlQ&_nc_zt=23&_nc_ht=scontent.fskz1-1.fna&_nc_gid=bOgJ3sw_-Zka3i8APxvTMw&oh=00_Af2Vg6cWkPVp5UjzyjUEXTLuS-YgWP6bgt1wF9O0-pOu7w&oe=69F1943E" alt="Delivery"
+                            class="w-full h-[500px] object-cover">
+                    </div>
+                    <div
+                        class="absolute top-6 left-6 bg-white/90 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow-lg flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i>
+                        <span class="text-sm font-semibold text-gray-700">Lahore • Karachi • Islamabad</span>
+                    </div>
+                    <div class="absolute bottom-6 right-6 bg-brand-600 text-white rounded-xl px-5 py-3 shadow-lg">
+                        <p class="text-2xl font-extrabold">2-4 hrs</p>
+                        <p class="text-brand-100 text-xs">Avg. Delivery Time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST & SAFETY ==================== -->
+    <section
+        class="py-20 lg:py-28 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 relative overflow-hidden scroll-section">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-brand-700/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-sky-900/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-14 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="shield" class="w-4 h-4 text-brand-300"></i>
+                    <span class="text-xs font-semibold text-brand-200 tracking-wide uppercase">Trust & Safety</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Your Safety Is Our Priority</h2>
+                <p class="text-brand-200 mt-3 max-w-lg mx-auto">We maintain the highest standards to ensure your health
+                    and data are always protected.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center hover:bg-white/15 transition-all duration-300 animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.1s;">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="badge-check" class="w-7 h-7 text-brand-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">100% Authentic</h3>
+                    <p class="text-brand-200 text-sm">Only verified and genuine medicines from licensed suppliers</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center hover:bg-white/15 transition-all duration-300 animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.2s;">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="lock" class="w-7 h-7 text-sky-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">Secure Payments</h3>
+                    <p class="text-brand-200 text-sm">Multiple secure payment options for your convenience</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center hover:bg-white/15 transition-all duration-300 animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.3s;">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="eye-off" class="w-7 h-7 text-purple-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">Data Privacy</h3>
+                    <p class="text-brand-200 text-sm">Your personal and medical data is always kept private</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center hover:bg-white/15 transition-all duration-300 animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.4s;">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-7 h-7 text-amber-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">Licensed Suppliers</h3>
+                    <p class="text-brand-200 text-sm">All products sourced from government-licensed suppliers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FUTURE VISION ==================== -->
+    <section class="py-20 lg:py-28 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-sky-50 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="rocket" class="w-4 h-4 text-sky-600"></i>
+                    <span class="text-xs font-semibold text-sky-700 tracking-wide uppercase">Future Vision</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Where We're Headed</h2>
+                <p class="text-gray-500 mt-3 max-w-lg mx-auto">HealthBuddy aims to become Pakistan's leading digital
+                    healthcare platform.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group card-hover bg-gradient-to-br from-brand-50 to-white border border-brand-100 rounded-2xl p-7 text-center animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.1s;">
+                    <div
+                        class="w-16 h-16 mx-auto rounded-2xl bg-brand-100 group-hover:bg-brand-600 flex items-center justify-center mb-5 transition-colors duration-300">
+                        <i data-lucide="activity"
+                            class="w-7 h-7 text-brand-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Smart Health Tracking</h3>
+                    <p class="text-sm text-gray-500">Monitor your vitals and health metrics digitally</p>
+                </div>
+                <div class="group card-hover bg-gradient-to-br from-sky-50 to-white border border-sky-100 rounded-2xl p-7 text-center animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.2s;">
+                    <div
+                        class="w-16 h-16 mx-auto rounded-2xl bg-sky-100 group-hover:bg-sky-600 flex items-center justify-center mb-5 transition-colors duration-300">
+                        <i data-lucide="smartphone"
+                            class="w-7 h-7 text-sky-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Mobile App</h3>
+                    <p class="text-sm text-gray-500">Full-featured app for seamless ordering experience</p>
+                </div>
+                <div class="group card-hover bg-gradient-to-br from-purple-50 to-white border border-purple-100 rounded-2xl p-7 text-center animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.3s;">
+                    <div
+                        class="w-16 h-16 mx-auto rounded-2xl bg-purple-100 group-hover:bg-purple-600 flex items-center justify-center mb-5 transition-colors duration-300">
+                        <i data-lucide="brain"
+                            class="w-7 h-7 text-purple-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">AI Reminders</h3>
+                    <p class="text-sm text-gray-500">Intelligent medicine reminders powered by AI</p>
+                </div>
+                <div class="group card-hover bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-2xl p-7 text-center animate-on-scroll opacity-0-init"
+                    style="animation-delay: 0.4s;">
+                    <div
+                        class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 group-hover:bg-amber-500 flex items-center justify-center mb-5 transition-colors duration-300">
+                        <i data-lucide="layout-grid"
+                            class="w-7 h-7 text-amber-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Expanded Range</h3>
+                    <p class="text-sm text-gray-500">Thousands of new products added regularly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQS ==================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white scroll-section">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll opacity-0-init">
+                <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="help-circle" class="w-4 h-4 text-brand-600"></i>
+                    <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">FAQs</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-3 animate-on-scroll opacity-0-init" style="animation-delay: 0.2s;">
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="font-semibold text-gray-900 pr-4">Are your medicines original?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-gray-600 leading-relaxed">
+                        Yes, we only provide verified and authentic products. All our medicines are sourced from
+                        licensed and government-approved suppliers. We maintain strict quality control to ensure every
+                        product meets safety standards.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="font-semibold text-gray-900 pr-4">How fast is delivery?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-gray-600 leading-relaxed">
+                        We offer same-day delivery in selected areas of major cities and emergency delivery within
+                        hours. For other cities, standard delivery takes 1-3 business days. We're constantly expanding
+                        our delivery network.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="font-semibold text-gray-900 pr-4">Do I need a prescription?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-gray-600 leading-relaxed">
+                        Yes, for certain prescription-only medicines you'll need a valid prescription. You can easily
+                        upload it on our website through the "Upload Prescription" button. Over-the-counter medicines
+                        can be ordered without a prescription.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT US ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+                <div class="space-y-6 animate-on-scroll opacity-0-init">
+                    <div class="inline-flex items-center gap-2 bg-brand-50 rounded-full px-4 py-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-600"></i>
+                        <span class="text-xs font-semibold text-brand-700 tracking-wide uppercase">Contact Us</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Get In <span
+                            class="text-brand-600">Touch</span></h2>
+                    <p class="text-gray-600 leading-relaxed">Have questions? Our customer support team is available 24/7
+                        to help you with anything.</p>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium">Email</p>
+                                <p class="text-sm font-semibold text-gray-900">healthbuddysupport@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium">Phone / WhatsApp</p>
+                                <p class="text-sm font-semibold text-gray-900">+92-318-3432743</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-4">
+                        <p class="text-sm font-semibold text-gray-700 mb-3">Follow Us</p>
+                        <div class="flex gap-3">
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/healthbuddy.ak?igsh=MXBjemI1em02eXNwZA==" target="_blank"
+                                class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white hover:shadow-lg hover:shadow-purple-200 transition-all hover:-translate-y-1">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                                    alt="Instagram" class="w-6 h-6">
+                            </a>
+
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/share/1C2evZKTvb/" target="_blank"
+                                class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white hover:shadow-lg hover:shadow-blue-200 transition-all hover:-translate-y-1">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
+                                    alt="Facebook" class="w-6 h-6">
+                            </a>
+
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/923183432743" target="_blank"
+                                class="w-11 h-11 rounded-xl bg-green-500 flex items-center justify-center text-white hover:shadow-lg hover:shadow-green-200 transition-all hover:-translate-y-1">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                                    alt="WhatsApp" class="w-6 h-6">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll opacity-0-init" style="animation-delay: 0.2s;">
+                    <form id="contact-form" onsubmit="handleContactForm(event)"
+                        class="bg-gray-50 rounded-3xl p-8 border border-gray-100">
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                <input type="text" required placeholder="Your full name"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                                <input type="email" required placeholder="your@email.com"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" placeholder="+92-300-1234567"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
+                                <select
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm text-gray-600">
+                                    <option>General Inquiry</option>
+                                    <option>Order Issue</option>
+                                    <option>Delivery Question</option>
+                                    <option>Prescription Help</option>
+                                    <option>Complaint</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                                <textarea required rows="4" placeholder="How can we help you?"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="btn-primary w-full text-white font-bold py-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA BANNER ==================== -->
+    <section class="py-20 bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Ready to Order Your Medicines?</h2>
+            <p class="text-brand-100 text-lg mb-8 max-w-xl mx-auto">Join thousands of happy families who trust
+                HealthBuddy for their healthcare needs.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                    class="bg-white text-brand-700 font-bold px-8 py-4 rounded-2xl text-sm hover:bg-brand-50 hover:shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Start Shopping
+                </button>
+                <button onclick="openPrescriptionModal()"
+                    class="bg-white/20 backdrop-blur-sm text-white border border-white/30 font-bold px-8 py-4 rounded-2xl text-sm hover:bg-white/30 transition-all hover:-translate-y-1 flex items-center gap-2">
+                    <i data-lucide="upload" class="w-4 h-4"></i> Upload Prescription
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 pb-12 border-b border-gray-800">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="#home" class="flex items-center gap-2.5 mb-4">
+                        <div
+                            class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Health<span
+                                class="text-brand-400">Buddy</span></span>
+                    </a>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-4">Your Smart Health Partner. Fast, reliable
+                        medicine delivery across Pakistan.</p>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com/healthbuddy.ak?igsh=MXBjemI1em02eXNwZA=="
+                            class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-brand-600 flex items-center justify-center transition-colors">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                                alt="Instagram" class="w-4 h-4">
+                        </a>
+                        <a href="https://www.facebook.com/share/1C2evZKTvb/"
+                            class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-colors">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
+                                alt="Facebook" class="w-4 h-4">
+                        </a>
+                        <a href="https://wa.me/923183432743"
+                            class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-green-600 flex items-center justify-center transition-colors">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                                class="w-4 h-4">
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#home"
+                                class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sm text-gray-500 hover:text-brand-400 transition-colors">About
+                                Us</a></li>
+                        <li><a href="#products"
+                                class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Products</a></li>
+                        <li><a href="#delivery"
+                                class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Delivery</a></li>
+                        <li><a href="#contact"
+                                class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#faq" class="text-sm text-gray-500 hover:text-brand-400 transition-colors">FAQs</a>
+                        </li>
+                        <li><a href="#" class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="#" class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Terms of
+                                Service</a></li>
+                        <li><a href="#contact" class="text-sm text-gray-500 hover:text-brand-400 transition-colors">Help
+                                Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-600">&copy; 2025 HealthBuddy. All rights reserved.</p>
+                <p class="text-xs text-gray-700">Made with <span class="text-red-500">❤</span> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WhatsApp Button ==================== -->
+    <a href="https://wa.me/92XXXXXXXXXXX" target="_blank"
+        class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-300 hover:scale-110 hover:shadow-xl transition-all duration-300 group">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span
+            class="absolute left-full ml-3 bg-gray-900 text-white text-xs font-medium px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat
+            on WhatsApp</span>
+    </a>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ===== PRODUCTS DATA =====
+        // Replace the URLs below with your actual image links.
+        const products = [
+            // 1. General Medicines
+            { id: 1, name: 'Paracetamol', desc: 'Fever & Pain relief', price: 120, category: 'general', img: 'https://d1ymz67w5raq8g.cloudfront.net/Pictures/2000xAny/1/2/0/532120_paracetamolbackgroundinformationcoverimage_807319_crop.jpg', rx: false },
+            { id: 2, name: 'Ibuprofen', desc: 'Anti-inflammatory', price: 180, category: 'general', img: 'https://5.imimg.com/data5/SELLER/Default/2023/6/319597573/MH/NE/SR/135658020/ibuprofen-400-mg-bp-tablets.jpg', rx: false },
+            { id: 3, name: 'Panadol', desc: 'Fast pain relief', price: 130, category: 'general', img: 'https://www.myvitaminstore.pk/cdn/shop/files/panadol-200-ct-713632.jpg?v=1713781992', rx: false },
+            { id: 4, name: 'Brufen', desc: 'Pain & swelling', price: 190, category: 'general', img: 'https://hopepharmacy.pk/cdn/shop/products/image_58fb9076-d9c6-4e5c-b107-e6b8b462cfac.jpg?v=1706724712', rx: false },
+            { id: 5, name: 'Disprin', desc: 'Headache relief', price: 60, category: 'general', img: 'https://www.myvitaminstore.pk/cdn/shop/files/disprin-soluble-aspirin-100-ct-935843.jpg?v=1713779159', rx: false },
+
+            // 2. Digestive & Stomach Care
+            { id: 6, name: 'Omeprazole', desc: 'Acid reflux relief', price: 350, category: 'digestive', img: 'https://d1pprdmbz99py2.cloudfront.net/userfiles/images/760-42-gcp.jpg', rx: false },
+            { id: 7, name: 'Esomeprazole', desc: 'Stomach acid control', price: 450, category: 'digestive', img: 'https://getzpharma.com/wp-content/uploads/2016/07/Nexum-40mg_1.jpg', rx: false },
+            { id: 8, name: 'Gaviscon', desc: 'Heartburn relief', price: 320, category: 'digestive', img: 'https://dawapharmacy.ae/cdn/shop/products/GAVISCONTAB60S-01.jpg?v=1643795772', rx: false },
+            { id: 9, name: 'Buscopan', desc: 'Stomach cramps', price: 150, category: 'digestive', img: 'https://cdn.upharma.vn/unsafe/3840x0/filters:quality(90)/san-pham/8697.png', rx: false },
+            { id: 10, name: 'Duphalac', desc: 'Constipation relief', price: 480, category: 'digestive', img: 'https://musanipharma.com/wp-content/uploads/2025/04/dup.webp', rx: false },
+
+            // 3. Vitamins & Immunity
+            { id: 11, name: 'Vitamin C', desc: 'Immunity booster', price: 650, category: 'vitamins', img: 'https://essentials.pk/cdn/shop/products/vitamin-c.jpg?v=1757395843&width=1500', rx: false },
+            { id: 12, name: 'Vitamin D', desc: 'Bone health', price: 750, category: 'vitamins', img: 'https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/now/now00365/l/61.jpg', rx: false },
+            { id: 13, name: 'Centrum', desc: 'Multivitamin', price: 2800, category: 'vitamins', img: 'https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/cem/cem75792/y/57.jpg', rx: false },
+            { id: 14, name: 'Surbex-Z', desc: 'Multivitamin', price: 900, category: 'vitamins', img: 'https://medimart.pk/wp-content/uploads/2023/11/surbex_z_tab_30s_6p0pj7df60arkd43.webp', rx: false },
+
+            // 4. Children’s Health
+            { id: 15, name: 'Calpol', desc: 'Infant fever relief', price: 220, category: 'children', img: 'https://dvago-assets.s3.ap-southeast-1.amazonaws.com/dvago-products-images/calpol-pead-suspension-100ml.webp', rx: false },
+            { id: 16, name: 'Panadol Syrup', desc: 'Children fever', price: 200, category: 'children', img: 'https://www.dvago.pk/_next/image?url=https%3A%2F%2Fdvago-assets.s3.ap-southeast-1.amazonaws.com%2Fdvago-products-images%2Fpanadol-120ml-liquid.webp&w=1280&q=50', rx: false },
+            { id: 17, name: 'Pedialyte', desc: 'Hydration', price: 550, category: 'children', img: 'https://medicalstore.com.pk/wp-content/uploads/2020/07/GUEST_4c289bfc-6842-465a-982c-f292d9097cbd.jpg', rx: false },
+            { id: 18, name: 'Zinc Syrup', desc: 'Immunity boost', price: 180, category: 'children', img: 'https://img.drz.lazcdn.com/static/pk/p/3b9b067730b5c2d611ec2eab9036f837.jpg_720x720q80.jpg_.webp', rx: false },
+
+            // 5. Chronic Diseases
+            { id: 19, name: 'Metformin', desc: 'Diabetes management', price: 150, category: 'chronic', img: 'https://www.sanifyhealthcare.com/wp-content/uploads/2020/12/Saiumet-500-Tablets-1.jpg', rx: true },
+            { id: 20, name: 'Glimepiride', desc: 'Blood sugar control', price: 250, category: 'chronic', img: 'https://johnleeindia.com/wp-content/uploads/2022/01/Glimith-4-1-scaled.jpg', rx: true },
+            { id: 21, name: 'Amlodipine', desc: 'Blood pressure', price: 180, category: 'chronic', img: 'https://medecify.com/wp-content/uploads/2024/10/DF-EEDF-A-BE-F-B-scaled.jpeg', rx: true },
+            { id: 22, name: 'Atorvastatin', desc: 'Cholesterol control', price: 550, category: 'chronic', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwScaEK6VjIEz1fuyYftxw2hku21xRUvzVIg&s', rx: true },
+
+            // 6. Kidney Care
+            { id: 23, name: 'Lasix', desc: 'Diuretic', price: 120, category: 'kidney', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO7eOLLumQraIFaYBVoE_jsy_lzmGjlBg3OQ&s', rx: true },
+            { id: 24, name: 'Nephrocaps', desc: 'Kidney support', price: 1500, category: 'kidney', img: 'https://frankrosspharmacy.com/_next/image?url=https%3A%2F%2Femami-production-2.s3.amazonaws.com%2Fvariant_images%2Ffiles%2F000%2F031%2F192%2Fnormal_webp%2FFR-22579.webp%3F1659352242&w=640&q=75', rx: false },
+
+            // 7. Liver Care
+            { id: 25, name: 'Liv 52', desc: 'Liver tonic', price: 450, category: 'liver', img: 'https://himalayawellness.in/cdn/shop/files/Liv-52-film-coated-tablets-1_ec163c16-e1b9-415d-8823-14ffdf25f504_1024x1024.jpg?v=1746784213', rx: false },
+            { id: 26, name: 'Silymarin', desc: 'Liver detox', price: 600, category: 'liver', img: 'https://nowfoods.ca/wp-content/uploads/2022/03/84737B_MAIN-opt.png', rx: false },
+
+            // 8. Dialysis Support
+            { id: 27, name: 'Erythropoietin', desc: 'Anemia in dialysis', price: 4500, category: 'dialysis', img: 'https://www.kexingbiopharm.com/public/upload/20250827/250RGU424339.webp', rx: true },
+            { id: 28, name: 'Sevelamer', desc: 'Phosphate control', price: 6000, category: 'dialysis', img: 'https://vonagepharma.com/wp-content/uploads/2023/11/Sevelamer-FrontSide.jpg', rx: true },
+
+            // 9. Heart Care
+            { id: 29, name: 'Aspirin', desc: 'Blood thinner', price: 80, category: 'heart', img: 'https://5.imimg.com/data5/SELLER/Default/2023/7/330506870/UM/GZ/QO/135658020/aspirin-dispersible-tablets.jpg', rx: true },
+            { id: 30, name: 'Clopidogrel', desc: 'Heart attack prevention', price: 350, category: 'heart', img: 'https://store.iloilosupermart.com/wp-content/uploads/2025/08/CLOPIDOGREL-TABLET.jpg', rx: true },
+            { id: 31, name: 'Bisoprolol', desc: 'Heart rate control', price: 220, category: 'heart', img: 'https://ryvispharma.com/wp-content/uploads/2023/07/A14.jpg', rx: true },
+
+            // 10. Allergy & Skin Care
+            { id: 32, name: 'Cetirizine', desc: 'Allergy relief', price: 80, category: 'allergy', img: 'https://pdhpharma.com/wp-content/uploads/2023/10/Cetirizine-1.jpg', rx: false },
+            { id: 33, name: 'Loratadine', desc: 'Antihistamine', price: 150, category: 'allergy', img: 'https://thehealthpharmacy.co.uk/wp-content/uploads/2024/02/20250524_124713.jpg', rx: false },
+            { id: 34, name: 'Hydrocortisone', desc: 'Skin itch relief', price: 180, category: 'allergy', img: 'https://medcare-healthclinic.com/wp-content/uploads/2024/12/Hydrocortisone-1-cream15g.webp', rx: false },
+
+            // 11. Infection Control
+            { id: 35, name: 'Amoxicillin', desc: 'Antibiotic', price: 250, category: 'infection', img: 'https://drweightmans.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-08-15-at-7.17.21-PM-1-1-1.jpeg', rx: true },
+            { id: 36, name: 'Azithromycin', desc: 'Antibiotic', price: 450, category: 'infection', img: 'https://medecify.com/wp-content/uploads/2024/12/B-B-CD-A-C-E-DBC-3000x3086.jpeg', rx: true },
+            { id: 37, name: 'Fluconazole', desc: 'Antifungal', price: 550, category: 'infection', img: 'https://www.pharmacyfirst.co.uk/wp-content/uploads/2021/11/1xflu-600x527.jpg', rx: true },
+
+            // 12. Eye / Ear / ENT Care
+            { id: 38, name: 'Refresh Tears', desc: 'Eye drops', price: 400, category: 'eye', img: 'https://m.media-amazon.com/images/I/41KfT0PqMCL._SL500_.jpg', rx: false },
+            { id: 39, name: 'Ciprofloxacin', desc: 'Ear drops', price: 350, category: 'eye', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDyfgB8hn61HiHcELhInctb6dKHimi49HyMw&s', rx: true },
+            { id: 40, name: 'Otrivin', desc: 'Nasal drops', price: 180, category: 'eye', img: 'https://dev.spirit.com.kw/storage/product/529/276.webp', rx: false },
+
+            // 13. Post-Surgery Care
+            { id: 41, name: 'Augmentin', desc: 'Strong Antibiotic', price: 850, category: 'surgery', img: 'https://cdn.salla.sa/aeogjR/6ddcebfd-dfd0-4e8f-b6a3-3f5f2d4efd28-1000x1000-9HYzZlUSQxFJEM1XkW49PwUkl2nWwNf0pn5qhrBG.jpg', rx: true },
+            { id: 42, name: 'Tramadol', desc: 'Pain killer', price: 200, category: 'surgery', img: 'https://carezone.pk/cdn/shop/files/background-editor_output_9ac867d7-84e3-426f-b6fe-2d92513bef66.png?v=1775279207', rx: true },
+            { id: 43, name: 'Betadine', desc: 'Antiseptic', price: 300, category: 'surgery', img: 'https://aapharmacy.com.my/cdn/shop/files/Slide14_18fa4d6e-faae-44a7-9f73-211d2dbb737c.jpg?v=1771910596', rx: false },
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map((p, i) => `
+                <div class="product-card card-hover bg-white rounded-2xl border border-gray-100 overflow-hidden group" style="animation: fadeInUp 0.5s ease-out ${i * 0.05}s forwards; opacity: 0;">
+                    <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-4 overflow-hidden">
+                        <!-- UPDATED: Use ${p.img} directly for URL -->
+                        <img src="${p.img}" alt="${p.name}" class="product-img w-full h-40 md:h-44 object-cover rounded-xl transition-transform duration-500">
+                        ${p.rx ? '<div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-md">Rx</div>' : ''}
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">${getCategoryLabel(p.category)}</p>
+                        <h3 class="font-bold text-gray-900 text-sm mb-0.5 truncate">${p.name}</h3>
+                        <p class="text-xs text-gray-500 mb-3 truncate">${p.desc}</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-lg font-extrabold text-brand-700">Rs. ${p.price.toLocaleString()}</p>
+                            <button onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.img}')" class="w-9 h-9 rounded-xl bg-brand-50 hover:bg-brand-600 flex items-center justify-center transition-all duration-300 group-hover:shadow-md group-hover:shadow-brand-100">
+                                <i data-lucide="plus" class="w-4 h-4 text-brand-600 group-hover:text-white transition-colors"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function getCategoryLabel(cat) {
+            const labels = {
+                general: 'General Medicine',
+                digestive: 'Digestive Health',
+                vitamins: 'Vitamins',
+                children: 'Children\'s Health',
+                chronic: 'Chronic Care',
+                kidney: 'Kidney Care',
+                liver: 'Liver Care',
+                dialysis: 'Dialysis Support',
+                heart: 'Heart Care',
+                allergy: 'Allergy & Skin',
+                infection: 'Infection Control',
+                eye: 'Eye / Ear / ENT',
+                surgery: 'Post-Surgery'
+            };
+            return labels[cat] || cat;
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.add('text-gray-500', 'bg-gray-100');
+            });
+            event.target.classList.add('active');
+            event.target.classList.remove('text-gray-500', 'bg-gray-100');
+            renderProducts(category);
+        }
+
+        // ===== CART FUNCTIONALITY =====
+        function addToCart(name, price, img) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${name} added to cart`, 'success');
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateQty(name, delta) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) removeFromCart(name);
+                else updateCartUI();
+            }
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            if (totalItems > 0) {
+                countEl.textContent = totalItems;
+                countEl.classList.remove('hidden');
+                countEl.classList.add('flex');
+            } else {
+                countEl.classList.add('hidden');
+                countEl.classList.remove('flex');
+            }
+
+            const emptyEl = document.getElementById('cart-empty');
+            const listEl = document.getElementById('cart-list');
+            const footerEl = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                emptyEl.classList.remove('hidden');
+                listEl.classList.add('hidden');
+                footerEl.classList.add('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+                listEl.classList.remove('hidden');
+                footerEl.classList.remove('hidden');
+
+                listEl.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 p-3 bg-gray-50 rounded-xl">
+                        <!-- UPDATED: Use ${item.img} directly for URL -->
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-gray-900 truncate">${item.name}</h4>
+                            <p class="text-sm font-bold text-brand-700 mt-0.5">Rs. ${item.price.toLocaleString()}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty('${item.name.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors text-sm font-bold">−</button>
+                                <span class="text-sm font-semibold w-6 text-center">${item.qty}</span>
+                                <button onclick="updateQty('${item.name.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors text-sm font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.name.replace(/'/g, "\\'")}')" class="self-start p-1.5 hover:bg-red-50 rounded-lg transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4 text-red-400 hover:text-red-600"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                document.getElementById('cart-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+                document.getElementById('cart-total').textContent = `Rs. ${subtotal.toLocaleString()}`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('hidden');
+            document.body.style.overflow = sidebar.classList.contains('hidden') ? '' : 'hidden';
+        }
+
+        // ===== TOAST NOTIFICATIONS =====
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-brand-600',
+                error: 'bg-red-500',
+                info: 'bg-sky-500'
+            };
+            const icons = {
+                success: 'check-circle',
+                error: 'alert-circle',
+                info: 'info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${colors[type]} text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 min-w-[280px]`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type]}" class="w-5 h-5 flex-shrink-0"></i>
+                <span class="text-sm font-medium">${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== PRESCRIPTION MODAL =====
+        function openPrescriptionModal() {
+            document.getElementById('prescription-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePrescriptionModal() {
+            document.getElementById('prescription-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        function handleFileUpload(input) {
+            if (input.files.length > 0) {
+                const file = input.files[0];
+                document.getElementById('file-name').textContent = file.name;
+                document.getElementById('file-preview').classList.remove('hidden');
+                document.getElementById('upload-zone').classList.add('border-brand-500', 'bg-brand-50');
+            }
+        }
+        function removeFile() {
+            document.getElementById('file-input').value = '';
+            document.getElementById('file-preview').classList.add('hidden');
+            document.getElementById('upload-zone').classList.remove('border-brand-500', 'bg-brand-50');
+        }
+        function submitPrescription() {
+            closePrescriptionModal();
+            removeFile();
+            showToast('Prescription submitted successfully! We\'ll contact you soon.', 'success');
+        }
+
+        // ===== MOBILE MENU =====
+        function openMobileMenu() {
+            document.getElementById('mobile-menu').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ===== FAQ TOGGLE =====
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const icon = button.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // ===== CONTACT FORM =====
+        function handleContactForm(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    entry.target.querySelectorAll('.animate-on-scroll').forEach(el => {
+                        el.style.opacity = '';
+                    });
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.scroll-section').forEach(section => observer.observe(section));
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-md', 'shadow-gray-100/50');
+            } else {
+                navbar.classList.remove('shadow-md', 'shadow-gray-100/50');
+            }
+
+            if (currentScroll > lastScroll && currentScroll > 200) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts('all');
+        });
+    </script>
+</body>
+
+</html>
